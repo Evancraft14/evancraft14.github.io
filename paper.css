@@ -440,3 +440,7 @@ section .margin-visit.right{left:auto;right:max(-5.8vw,-86px);transform-origin:r
   }
 }
 @media print{.awaiting-entry{opacity:1!important}}
+
+/* Keep DOM heading metrics and canvas glyph metrics identical on mobile. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:is(h1,h2,h3){-webkit-text-size-adjust:none;text-size-adjust:none}

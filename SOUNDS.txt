@@ -1,0 +1,1 @@
+Replace files in sounds/interface, sounds/friends or sounds/ambience with your own WAV files using the same names. For MP3 or OGG, edit soundFiles in audio.js. Ambience loops the entire file; the included defaults contain four-second pauses between phrases. Audio loads over HTTP(S), so use your normal web host or run python -m http.server 8000 in this folder for local testing.

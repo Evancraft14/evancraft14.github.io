@@ -74,6 +74,8 @@
     const sample=document.createElement('span')
     sample.style.cssText='position:fixed;left:0;top:0;visibility:hidden;white-space:nowrap'
     sample.style.font=pen.font
+    sample.style.textSizeAdjust="none"
+    sample.style.webkitTextSizeAdjust="none"
     sample.style.lineHeight=style.lineHeight
     sample.textContent='M'
     const marker=document.createElement('span')
@@ -84,8 +86,10 @@
     const baseline=marker.getBoundingClientRect().top-range.getBoundingClientRect().top
     sample.remove()
     const parent=element.getBoundingClientRect()
-    const scaleX=parent.width/element.offsetWidth || 1
-    const scaleY=parent.height/element.offsetHeight || 1
+    const layer=surface(element)
+    const canvasBox=layer.node.getBoundingClientRect()
+    const scaleX=canvasBox.width/layer.w || 1
+    const scaleY=canvasBox.height/layer.h || 1
     const outlines=new Map()
     for(const text of element.childNodes){
       if(text.nodeType!==Node.TEXT_NODE)continue
@@ -98,10 +102,10 @@
         if(!outlines.has(letter)){
           pen.clearRect(0,0,mask.width,mask.height)
           pen.textBaseline='alphabetic'
-          pen.fillText(letter,0,Math.ceil(size))
+          pen.fillText(letter,Math.ceil(size*.2),Math.ceil(size))
           const pixels=pen.getImageData(0,0,mask.width,mask.height).data
           const strokes=[]
-          const columns=Math.ceil(pen.measureText(letter).width)
+          const columns=Math.min(mask.width,Math.ceil(size*.2+Math.max(pen.measureText(letter).width,pen.measureText(letter).actualBoundingBoxRight)))
           for(let x=0;x<columns;x++){
             let gap=Infinity,level=0
             for(let y=0;y<mask.height;y++){
@@ -115,11 +119,11 @@
           }
           outlines.set(letter,strokes)
         }
-        const center=(rect.top-parent.top)/scaleY+baseline+.5
-        const left=(rect.left-parent.left)/scaleX
+        const center=(rect.top-canvasBox.top)/scaleY-12+baseline+.5
+        const left=(rect.left-canvasBox.left)/scaleX
         for(const [level,stroke] of outlines.get(letter).entries()){
           const cap=level===0?Math.min(6,size*.09):Math.min(3,size*.048)
-          ledge(element,stroke.length,t=>center+stroke[Math.floor(t*stroke.length)],cap,left)
+          ledge(element,stroke.length,t=>center+stroke[Math.floor(t*stroke.length)],cap,left-Math.ceil(size*.2))
         }
       }
     }
@@ -384,5 +388,21 @@
     if(enabled() && event.target.closest('#shuffle')){buildPrint();schedule()}
   })
   new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']})
+  const headingSizes=new WeakMap()
+  const layoutObserver=new ResizeObserver(entries=>{
+    let changed=false
+    for(const {target,contentRect:{width,height}} of entries){
+      const key=width+':'+height
+      if(headingSizes.has(target) && headingSizes.get(target)!==key)changed=true
+      headingSizes.set(target,key)
+    }
+    if(changed && enabled()){
+      build()
+      if(!moving())for(const layer of layers.values())for(const edge of layer.edges)dust(edge,4)
+    }
+    schedule()
+  })
+  document.querySelectorAll('h1,h2,h3').forEach(el=>layoutObserver.observe(el))
   new ResizeObserver(schedule).observe(document.body)
+  document.fonts?.ready.then(()=>{if(enabled()){build();schedule()}})
 }
