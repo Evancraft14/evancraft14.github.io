@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evan Hogge’s portfolio of computer support, Linux server projects, programming, games and music.">
+<title>Evan Hogge · Portfolio</title>
+<link rel="stylesheet" href="paper.css">
+<body class="dark" data-type="Mono" data-motion="Bloom">
+<div id="progress" aria-hidden="true"></div>
+<header><button class="mark" id="snow" aria-label="Snowfall" aria-pressed="false" title="Turn on snow">
+<svg viewBox="0 0 40 40" aria-hidden="true"><defs><path id="branch" d="M20 20V2m-5 4 5 5 5-5m-9 7 4 4 4-4"/></defs>
+<use href="#branch"/><use href="#branch" transform="rotate(60 20 20)"/><use href="#branch" transform="rotate(120 20 20)"/><use href="#branch" transform="rotate(180 20 20)"/><use href="#branch" transform="rotate(240 20 20)"/><use href="#branch" transform="rotate(300 20 20)"/></svg>
+<span class="snow-hint" aria-hidden="true">Let it snow?</span></button><nav><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a></nav>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></svg></button></header>
+<main>
+<section id="intro">
+<div class="lead">
+<div class="label"><i></i> NUAMES · Class of 2028</div>
+<h1>Evan Hogge<span>.</span></h1>
+<p>I’m a high school junior who loves writing code, making music, and helping people get their computers working again.</p>
+<a class="cta" href="#work">Explore work <span>↓</span></a>
+</div>
+<figure><div class="print" aria-hidden="true"><div class="sky-layer"><canvas id="sky"></canvas></div><canvas id="ink"></canvas></div><figcaption><span id="caption"></span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="pause" aria-label="Pause continuous motion"></button><button id="shuffle" aria-label="Regenerate artwork" title="Regenerate artwork"><span>↻</span></button></figcaption></figure>
+<div id="friends" aria-hidden="true">
+<svg viewBox="0 0 144 52" aria-hidden="true" shape-rendering="crispEdges">
+  <g class="bot">
+    <path d="M12 19h3v6h-3zM4 24h20v3h3v13h-3v3H4v-3H1V27h3zM6 43h5v4H6zm11 0h5v4h-5z"/>
+    <path fill="var(--orange)" d="M11 16h5v5h-5zM7 47h5v3H4v-3zm10 0h8v3h-8z"/>
+    <path fill="var(--bg)" d="M5 28h19v11H5z"/>
+    <path class="eyes" d="M11 31h3v5h-3zm7 0h3v5h-3z"/>
+  </g>
+  <g class="cat" fill="var(--orange)">
+    <path d="M112 26h3v3h3v3h8v-3h3v-3h3v17h-3v4h-3v3h-5v-3h-5v3h-5v-4h-2V35h3zM129 42h8v-3h3v-6h3v9h-3v3h-11z"/>
+    <path class="eyes" fill="var(--coal)" d="M113 36h3v4h-3zm8 0h3v4h-3z"/>
+  </g>
+  <g class="serve"><g class="arc"><circle class="snowball" cx="34.5" cy="31" r="4"/><path d="M32 29h5v5h-5z"/><path class="gift" fill="var(--orange)" d="M29 27h4v2h3v-2h4v5h-2v2h-2v2h-3v-2h-2v-2h-2z"/></g></g>
+</svg>
+</div>
+</section>
+<section id="work"><h2><sup>01</sup>Selected work</h2>
+<div class="projects">
+  <div class="entry">
+    <button class="title" aria-expanded="false" aria-controls="entry0"><span class="poster orbit"></span>Minecraft servers <b aria-hidden="true">+</b></button>
+    <div class="reveal" id="entry0" inert><div>
+      <p>I switched two mini PCs to Linux Mint, upgraded the RAM in one, and set them up to host Minecraft servers. I installed virtualization software and configured port forwarding so players could connect.</p>
+      <p>I use SSH to manage the servers remotely. I also maintain backups, configure plugins and permissions, and help players troubleshoot problems.</p>
+    </div></div>
+  </div>
+  <div class="entry">
+    <button class="title" aria-expanded="false" aria-controls="entry1"><span class="poster lines"></span>Raspberry Pi lighting <b aria-hidden="true">+</b></button>
+    <div class="reveal" id="entry1" inert><div>
+      <p>My cousin and I adapted a lighting controller to work with a Raspberry Pi. I wrote Python and Bash scripts to set custom colors and make the lights respond to what was on screen.</p>
+      <p>I used documentation and community discussions to track down problems in both the wiring and the software.</p>
+    </div></div>
+  </div>
+  <div class="entry">
+    <button class="title" aria-expanded="false" aria-controls="songs"><span class="poster audioPrint"></span>Song ranking tool <b aria-hidden="true">+</b></button>
+    <div class="reveal" id="songs" inert><div>
+      <p>I built a graphical tool that lets me listen to songs and rank them in one place. I can import and export song lists.</p>
+    </div></div>
+  </div>
+</div></section>
+<section id="skills"><h2><sup>02</sup>Technical skills</h2><div class="split">
+  <div class="rows">
+    <p>Helping users</p><p>I help people resolve file format issues, upload files, and troubleshoot software and minor hardware problems.</p>
+    <p>Hardware &amp; setup</p><p>RAM upgrades, component compatibility, operating system installation and dual boot</p>
+    <p>Systems</p><p>Windows, Linux Mint, CachyOS, SSH, RustDesk, server permissions and backups</p>
+    <p>Programming</p><p>Python, Bash, Git and GitHub. Basic Java, JavaScript and HTML</p>
+    <p>Everyday tools</p><p>Google Workspace and Microsoft Office</p>
+    <p>Creative tools</p><p>GIMP, Krita, Aseprite and Blender</p>
+  </div><div class="art stack" aria-hidden="true"></div>
+</div></section>
+<section id="experience"><h2><sup>03</sup>Experience</h2><div class="split">
+  <div class="art path" aria-hidden="true"></div>
+  <div class="timeline">
+    <div class="entry"><button class="title" aria-expanded="false" aria-controls="custodian">Substitute custodian <b aria-hidden="true">+</b></button>
+      <small>Davis School District · Aug 2026 – present</small>
+      <div class="reveal" id="custodian" inert><div><p>I coordinate with managers and coworkers at different schools, follow each site’s safety procedures, and keep shared spaces clean and organized. I’ve been invited back for additional shifts.</p></div></div>
+    </div>
+    <div class="entry"><button class="title" aria-expanded="false" aria-controls="lawn">Independent lawn care <b aria-hidden="true">+</b></button>
+      <small>Self-employed · May 2022 – present</small>
+      <div class="reveal" id="lawn" inert><div><p>I manage recurring lawn care for three households. I schedule visits, communicate with clients, maintain my equipment, and handle each job from mowing to cleanup.</p></div></div>
+    </div>
+    <p><a class="resume" href="resume.html">View résumé ↗</a></p>
+  </div>
+</div></section>
+<section id="about"><h2><sup>04</sup>About me</h2>
+  <div class="split">
+    <div><h3>School &amp; community</h3>
+      <p>I’m in 11th grade at NUAMES, the Northern Utah Academy for Math, Engineering &amp; Science. I’ve earned college credit in computer science and game development, and I’ve also studied robotics and AI.</p>
+      <p>I’ve volunteered through Interact Club. When I’m helping someone solve a problem, I try to bring patience, persistence, and a sense of humor.</p>
+    </div>
+    <div><h3>Music, games &amp; art</h3>
+      <p>I’ve played piano since 2018, won first place in a piano competition, and composed original songs. I also enjoy drawing and editing photos in GIMP.</p>
+      <p>I’ve made games in Scratch and Godot, and I’m currently working on a Godot recreation of <i>Islands</i>, a game on Roblox. I’m considering careers in game development, computer science, and music composition.</p>
+    </div>
+  </div>
+</section>
+<section id="contact"><h2><sup>05</sup>Contact</h2><div class="split"><div><p><a href="mailto:evan.hogge14@gmail.com">evan.hogge14@gmail.com</a></p><p><a href="https://github.com/Evancraft14">GitHub · Evancraft14 ↗</a></p><p><a href="https://www.linkedin.com/in/evan-hogge-711437456/">LinkedIn ↗</a></p>
+<div class="creative"><a href="https://scratch.mit.edu/users/EvancraftStudios/">Scratch ↗</a><a href="https://www.youtube.com/@EvanStudiosLive">YouTube ↗</a></div><a href="#intro">Back to top ↑</a></div><div class="art hills" aria-hidden="true"></div></div></section>
+</main>
+<footer>
+  <button id="playtime" aria-label="Drag friends" aria-pressed="false" aria-controls="playHelp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13V6a1.75 1.75 0 0 1 3.5 0v5-7a1.75 1.75 0 0 1 3.5 0v7-5.5a1.75 1.75 0 0 1 3.5 0V12 8a1.75 1.75 0 0 1 3.5 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L2 13a1.8 1.8 0 0 1 2.7-2.3L6 13Z"/></svg>
+  </button>
+  <small id="playHelp" role="status" hidden>drag a friend</small>
+</footer>
+<div class="dock" role="group" aria-label="Site preferences">
+<button id="quiet" aria-label="Mute all sounds" title="Mute all sounds">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="waves" d="M16 8q3 4 0 8m3-11q5 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg>
+</button>
+<button data-panel="preferences" aria-haspopup="dialog" aria-controls="preferences"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Settings</button>
+</div>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+<form method="dialog"><strong id="prefsTitle">Site settings</strong><button aria-label="Close">×</button></form>
+<div id="Theme"></div>
+<label>Reduce motion<input id="still" type="checkbox"></label>
+<label>Volume<input type="range" min="0" max="100" value="75" id="volume"></label>
+</dialog>
+<canvas id="winter" aria-hidden="true" hidden></canvas>
+<script src="details.js"></script><script src="paper.js"></script><script src="audio.js"></script><script src="winter.js"></script><script src="playtime.js"></script>
+</body></html>
