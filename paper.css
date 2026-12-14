@@ -14,6 +14,10 @@ header{height:96px;border-bottom:1px solid var(--line)}
 .mark[aria-pressed=true]{color:#307396}
 .dark .mark[aria-pressed=true]{color:#c6ecff}
 #winter{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;pointer-events:none;z-index:1}
+/* A stable canvas extends behind retractable mobile toolbars. */
+@media (hover:none) and (pointer:coarse){
+  #winter{height:100lvh}
+}
 #winter[hidden]{display:none}
 .dock{z-index:3}
 nav{gap:clamp(20px,3vw,60px);font-size:15px}
@@ -423,3 +427,16 @@ section .margin-visit.right{left:auto;right:max(-5.8vw,-86px);transform-origin:r
 .sleeping #friends::before{left:15%;bottom:77%}
 .sleeping #friends::after{left:95%;bottom:58%}
 #playtime:disabled{opacity:.45;cursor:default}
+
+.arrow{width:1em;height:1em;vertical-align:-.13em;pointer-events:none}
+.cta .arrow,#shuffle .arrow{display:block}
+@media(prefers-reduced-motion:no-preference){
+  body:not([data-motion=Still]) .scroll-reveal:not(:focus-within){
+    transition:opacity 520ms var(--curve)
+  }
+  body:not([data-motion=Still]) .scroll-reveal.awaiting-entry:not(:focus-within){
+    opacity:.25;
+    transition:none
+  }
+}
+@media print{.awaiting-entry{opacity:1!important}}

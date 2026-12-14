@@ -177,13 +177,26 @@
   function resize(){
     if(!enabled())return
     const ratio=Math.min(devicePixelRatio,2)
-    const reflow=width!==canvas.clientWidth || !layers.size
-    width=canvas.clientWidth
-    height=canvas.clientHeight
+    const nextWidth=canvas.clientWidth, nextHeight=canvas.clientHeight
+    const reflow=width!==nextWidth || !layers.size
+    if(!reflow && height===nextHeight && canvas.width===Math.round(nextWidth*ratio))return
+    const oldHeight=height
+    width=nextWidth
+    height=nextHeight
     canvas.width=Math.round(width*ratio)
     canvas.height=Math.round(height*ratio)
     ctx.setTransform(ratio,0,0,ratio,0,0)
-    flakes=Array.from({length:Math.max(68,Math.min(330,width*height/4800))},()=>flake(true))
+    const count=Math.floor(Math.max(68,Math.min(330,width*height/4800)))
+    // Keep visible flakes in place when mobile browser chrome changes height.
+    if(reflow)flakes=Array.from({length:count},()=>flake(true))
+    else{
+      flakes=flakes.filter(f=>f.y<=height+4)
+      while(flakes.length<count){
+        const f=flake(false)
+        if(height>oldHeight)f.y=oldHeight+random()*(height-oldHeight)
+        flakes.push(f)
+      }
+    }
     if(reflow){
       build()
       // Reduced motion gets a static dusting without requiring animation frames.

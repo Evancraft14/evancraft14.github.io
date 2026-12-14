@@ -112,7 +112,7 @@ function update(){
   document.body.classList.toggle('sleeping',!moving())
   if(!moving()){
     scrolling?.cancel()
-    document.getAnimations().filter(a=>['entrance','signal','section'].includes(a.id)).forEach(a=>a.cancel())
+    document.getAnimations().filter(a=>['entrance','signal'].includes(a.id)).forEach(a=>a.cancel())
   }
   document.body.style.setProperty('--duration',timing().duration+'ms')
   document.body.style.setProperty('--curve',timing().easing)
@@ -223,28 +223,15 @@ function playIntro(){
 }
 if(window.scrollY===0)playIntro()
 
-// Leave content visible until it intersects, including when scripting is disabled.
+// Prepare the fade only after an element has fully left the viewport.
+// The observer always measures the final layout, in both scroll directions.
 if('IntersectionObserver' in window){
   const reveals=new IntersectionObserver(entries=>{
-    let index=0
-    for(const {target,isIntersecting,boundingClientRect} of entries){
-      if(!isIntersecting)continue
-      target.getAnimations().filter(a=>a.id==='section').forEach(a=>a.cancel())
-      const fromAbove=boundingClientRect.top<0
-      if(target.closest('#intro') && !target.dataset.seen){
-        target.dataset.seen='true'
-        if(window.scrollY===0)continue
-      }
-      if(!moving() || target.matches(':focus-within'))continue
-      // Anchor the entering edge so scaling cannot retrigger the observer.
-      target.style.transformOrigin=fromAbove?'left bottom':'left top'
-      const from=settings.Motion==='Bloom'
-        ?`translateY(${fromAbove?16:-16}px) scale(.97)`
-        :motions[settings.Motion][2].replace('translateY(',fromAbove?'translateY(':'translateY(-')
-      target.animate([{transform:from,opacity:.35},{transform:'none',opacity:1}],
-        {...timing(),id:'section',delay:Math.min(index++,3)*55,fill:'backwards'})
+    for(const {target,isIntersecting} of entries){
+      target.classList.add('scroll-reveal')
+      target.classList.toggle('awaiting-entry',!isIntersecting)
     }
-  },{rootMargin:'0px 0px -24px'})
+  })
   document.querySelectorAll('h2,.entry,.rows,#contact p,.timeline p,#about .split>div,.art,.lead,.print').forEach(el=>reveals.observe(el))
 }
 
